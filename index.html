@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Guía interactiva de autorregulación académica organizada en planificación, ejecución y monitoreo, y autoevaluación y ajustes.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#132330">
+<title>Guía interactiva de autorregulación académica</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6f78'/%3E%3Cpath d='M9 10h14v3H9zm0 5h14v3H9zm0 5h9v3H9z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* ===== Variables y tema ===== */
+:root{
+  --bg:#f6f4ef;
+  --surface:#fffdf9;
+  --surface-2:#f0ece4;
+  --surface-3:#e7e1d6;
+  --ink:#222b35;
+  --ink-strong:#101820;
+  --muted:#5d6875;
+  --line:#ddd6c9;
+  --accent:#1f6f78;
+  --accent-strong:#14545c;
+  --accent-soft:#e3f0f1;
+  --on-accent:#ffffff;
+  --phase1:#2f6f8f;
+  --phase1-soft:#e9f1f6;
+  --phase2:#2d7a5f;
+  --phase2-soft:#e9f3ee;
+  --phase3:#94622f;
+  --phase3-soft:#f5eee4;
+  --phase-on:#ffffff;
+  --success:#1d7a4c;
+  --success-soft:#e8f4ed;
+  --warning:#9a5b12;
+  --warning-soft:#f8efe2;
+  --danger:#a33a2b;
+  --sidebar:#132330;
+  --sidebar-ink:#dce6ec;
+  --sidebar-muted:#9fb1be;
+  --shadow:0 1px 2px rgba(16,24,32,.04),0 10px 30px rgba(16,24,32,.045);
+  --radius:14px;
+  --radius-sm:9px;
+  --maxw:880px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e151c;
+    --surface:#151f29;
+    --surface-2:#1b2733;
+    --surface-3:#22303d;
+    --ink:#dbe4ec;
+    --ink-strong:#f2f6fa;
+    --muted:#9fb0c0;
+    --line:#2c3c4b;
+    --accent:#62c6cd;
+    --accent-strong:#8bdbe0;
+    --accent-soft:#16333a;
+    --on-accent:#0e151c;
+    --phase1:#7fb6d6;
+    --phase1-soft:#162a34;
+    --phase2:#7fd0a8;
+    --phase2-soft:#142a23;
+    --phase3:#d6b07f;
+    --phase3-soft:#2a2118;
+    --phase-on:#0e151c;
+    --success:#6fd39a;
+    --success-soft:#142a20;
+    --warning:#e5b76a;
+    --warning-soft:#2d2416;
+    --danger:#f09182;
+    --sidebar:#0a1219;
+    --sidebar-ink:#cfdae3;
+    --sidebar-muted:#8fa2b2;
+    --shadow:none;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e151c;
+  --surface:#151f29;
+  --surface-2:#1b2733;
+  --surface-3:#22303d;
+  --ink:#dbe4ec;
+  --ink-strong:#f2f6fa;
+  --muted:#9fb0c0;
+  --line:#2c3c4b;
+  --accent:#62c6cd;
+  --accent-strong:#8bdbe0;
+  --accent-soft:#16333a;
+  --on-accent:#0e151c;
+  --phase1:#7fb6d6;
+  --phase1-soft:#162a34;
+  --phase2:#7fd0a8;
+  --phase2-soft:#142a23;
+  --phase3:#d6b07f;
+  --phase3-soft:#2a2118;
+  --phase-on:#0e151c;
+  --success:#6fd39a;
+  --success-soft:#142a20;
+  --warning:#e5b76a;
+  --warning-soft:#2d2416;
+  --danger:#f09182;
+  --sidebar:#0a1219;
+  --sidebar-ink:#cfdae3;
+  --sidebar-muted:#8fa2b2;
+  --shadow:none;
+  color-scheme:dark;
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.7 "Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body.menu-open{overflow:hidden}
+h1,h2,h3,h4,h5{
+  font-family:"Source Serif 4",Georgia,serif;
+  color:var(--ink-strong);
+  line-height:1.18;
+  text-wrap:balance;
+  margin:0;
+}
+h1{font-size:clamp(2.15rem,5vw,3.45rem);font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.35rem);font-weight:600;letter-spacing:-.015em}
+h3{font-size:clamp(1.25rem,2.2vw,1.55rem);font-weight:600;letter-spacing:-.01em}
+h4{font-size:1.05rem;font-weight:600}
+p{margin:0 0 1em;max-width:72ch;text-wrap:pretty}
+a{color:var(--accent-strong);text-decoration-thickness:.08em;text-underline-offset:.18em}
+a:hover{color:var(--accent)}
+ul,ol{margin:.5em 0 1em;padding-left:1.35em}
+li{margin:.3em 0}
+strong,b{font-weight:600;color:var(--ink-strong)}
+::selection{background:var(--accent-soft);color:var(--ink-strong)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{
+  position:absolute;top:8px;left:8px;z-index:100;
+  background:var(--surface);color:var(--ink);padding:8px 12px;
+  border:1px solid var(--line);border-radius:6px;
+  transform:translateY(-160%);transition:transform .2s;
+}
+.skip-link:focus{transform:none}
+
+/* ===== Lectura y estructura general ===== */
+.scroll-progress{position:fixed;inset:0 0 auto;height:3px;background:transparent;z-index:70;pointer-events:none}
+.scroll-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}
+.layout{display:flex;min-height:100vh}
+.main-wrap{margin-left:286px;width:calc(100% - 286px)}
+main{max-width:calc(var(--maxw) + 96px);margin:0 auto;padding:54px 48px 80px}
+.section{padding:8px 0 30px;margin-bottom:24px;scroll-margin-top:96px}
+.section > h2{border-bottom:1px solid var(--line);padding-bottom:.35em;margin-bottom:1.1em}
+.section-intro{font-size:1.04rem;color:var(--muted);max-width:70ch}
+.section-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-strong);font-weight:700;margin-bottom:10px;
+}
+.section-kicker::before{content:"";display:inline-block;width:24px;height:1px;background:var(--accent)}
+.subsection{margin:36px 0;scroll-margin-top:96px}
+.subsection > h3{margin-bottom:12px}
+.letter{color:var(--accent-strong)}
+
+/* ===== Barra superior móvil ===== */
+.topbar{
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+  position:sticky;top:0;z-index:50;
+  background:var(--surface);border-bottom:1px solid var(--line);
+  padding:10px 14px;
+}
+.topbar-title{
+  flex:1;min-width:0;font:600 .92rem/1.2 "Source Serif 4",Georgia,serif;
+  color:var(--ink-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.menu-btn,.icon-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:8px;padding:8px 10px;font:600 .82rem "Source Sans 3",sans-serif;
+  cursor:pointer;line-height:1;
+}
+.menu-btn:hover,.icon-btn:hover{border-color:var(--accent);color:var(--accent-strong)}
+.icon-btn{width:38px;height:38px;padding:0}
+.theme-toggle[data-mode="dark"] .moon{display:none}
+.theme-toggle[data-mode="light"] .sun{display:none}
+.theme-icon{font-size:1rem;line-height:1}
+
+/* ===== Barra lateral ===== */
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:286px;z-index:40;
+  background:var(--sidebar);color:var(--sidebar-ink);
+  padding:26px 18px 18px;display:flex;flex-direction:column;gap:18px;
+  overflow-y:auto;
+}
+.brand{display:flex;align-items:flex-start;gap:11px;padding:2px 8px 18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand-mark{
+  flex:none;width:38px;height:38px;border-radius:10px;
+  display:grid;place-items:center;background:var(--accent);color:var(--on-accent);
+  font:600 1rem/1 "Source Serif 4",Georgia,serif;
+}
+.brand strong{display:block;font:600 1.02rem/1.3 "Source Serif 4",Georgia,serif;color:#fff}
+.brand span{display:block;font-size:.75rem;color:var(--sidebar-muted);line-height:1.4;margin-top:2px}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc-label{
+  font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--sidebar-muted);margin:8px 8px 5px;font-weight:700;
+}
+.toc a{
+  display:flex;align-items:baseline;gap:9px;
+  padding:8px 10px;border-radius:7px;border-left:3px solid transparent;
+  color:var(--sidebar-ink);text-decoration:none;font-size:.88rem;line-height:1.35;
+}
+.toc a:hover{background:rgba(255,255,255,.07);color:#fff}
+.toc a.active{background:rgba(255,255,255,.1);color:#fff;border-left-color:var(--accent)}
+.toc .n{font:600 .7rem/1 "Source Sans 3",sans-serif;color:var(--sidebar-muted);min-width:17px}
+.toc a.active .n{color:var(--accent)}
+.side-actions{display:grid;gap:8px;margin-top:auto}
+.side-actions .btn{width:100%;justify-content:center;background:transparent;color:var(--sidebar-ink);border-color:rgba(255,255,255,.22)}
+.side-actions .btn:hover{border-color:var(--accent);color:#fff}
+.backdrop{position:fixed;inset:0;background:rgba(9,15,21,.5);z-index:35}
+
+/* ===== Portada ===== */
+.hero{padding:8px 0 34px;border-bottom:1px solid var(--line);margin-bottom:38px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-strong);font-weight:700;margin-bottom:14px;
+}
+.eyebrow::before{content:"";display:inline-block;width:26px;height:1px;background:var(--accent)}
+.hero h1{max-width:17ch;margin-bottom:16px}
+.hero .lead{font-size:clamp(1.04rem,2vw,1.18rem);color:var(--muted);max-width:64ch;margin-bottom:22px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.hero-meta li{font-size:.78rem;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px}
+.guiding-question{
+  margin:26px 0 0;padding:20px 22px;background:var(--surface);
+  border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;
+}
+.guiding-question .label{
+  display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent-strong);font-weight:700;margin-bottom:5px;
+}
+.guiding-question p{font:600 1.22rem/1.45 "Source Serif 4",Georgia,serif;color:var(--ink-strong);margin:0;max-width:70ch}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 0}
+.route a{
+  display:block;padding:18px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);text-decoration:none;color:inherit;
+  transition:border-color .2s,transform .2s;
+}
+.route a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.route .phase-num{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-strong);font-weight:700}
+.route .route-title{display:block;font:600 1.12rem/1.25 "Source Serif 4",Georgia,serif;color:var(--ink-strong);margin:5px 0 4px}
+.route p{font-size:.88rem;color:var(--muted);margin:0}
+/* ===== Tarjetas, avisos y cuadrículas ===== */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow);
+}
+.card + .card{margin-top:16px}
+.card h3{margin-bottom:8px}
+.card h4{margin-bottom:8px}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.card-subtle{background:var(--surface-2);box-shadow:none}
+.callout{
+  margin:18px 0;padding:18px 22px;background:var(--accent-soft);
+  border-left:4px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;
+}
+.callout p:last-child{margin-bottom:0}
+.callout.warning{background:var(--phase3-soft);border-left-color:var(--warning)}
+.callout.success{background:var(--success-soft);border-left-color:var(--success)}
+.grid-2,.grid-3{display:grid;gap:14px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  font-size:.7rem;font-weight:600;letter-spacing:.02em;
+  padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);
+}
+.pill.phase{background:var(--phase-soft);color:var(--phase)}
+
+/* ===== Fases ===== */
+.phase{border-top:1px solid var(--line);padding-top:34px;margin-top:34px}
+.phase[data-phase="1"]{--phase:var(--phase1);--phase-soft:var(--phase1-soft)}
+.phase[data-phase="2"]{--phase:var(--phase2);--phase-soft:var(--phase2-soft)}
+.phase[data-phase="3"]{--phase:var(--phase3);--phase-soft:var(--phase3-soft)}
+.phase-head{
+  background:var(--phase-soft);border:1px solid var(--line);
+  border-left:5px solid var(--phase);border-radius:var(--radius);
+  padding:24px 26px;margin-bottom:8px;
+}
+.phase-badge{
+  display:inline-block;background:var(--phase);color:var(--phase-on);
+  font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+  padding:5px 10px;border-radius:999px;margin-bottom:10px;
+}
+.phase-head h2{margin-bottom:8px}
+.phase-head p{margin:0;color:var(--ink);max-width:72ch}
+.phase-route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px;font-size:.76rem;color:var(--muted)}
+.phase-route span{padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.phase-route span.current{border-color:var(--phase);color:var(--phase);font-weight:600}
+.phase-route .arrow{color:var(--muted);padding:0;border:0;background:none}
+
+/* ===== Fortalezas y dificultades ===== */
+.list-card{
+  display:flex;align-items:flex-start;gap:13px;padding:17px 18px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
+}
+.list-card .mark{
+  flex:none;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;font-size:.8rem;font-weight:700;line-height:1;
+}
+.list-card.strength .mark{color:var(--success);background:var(--success-soft)}
+.list-card.difficulty .mark{color:var(--warning);background:var(--warning-soft)}
+.list-card p{margin:0;font-size:.95rem}
+
+/* ===== Objetivos SMART ===== */
+.smart-card{position:relative}
+.smart-top{display:flex;align-items:flex-start;gap:13px;margin-bottom:14px}
+.smart-num{
+  flex:none;width:38px;height:38px;border-radius:10px;
+  display:grid;place-items:center;background:var(--phase);color:var(--phase-on);
+  font:600 1rem/1 "Source Serif 4",Georgia,serif;
+}
+.smart-top h4{font-size:1.14rem;margin:0}
+.smart-top .pill{margin-left:auto}
+.goal-quote{
+  margin:0 0 18px;padding:16px 18px;background:var(--surface-2);
+  border-left:3px solid var(--phase);border-radius:var(--radius-sm);
+  font-size:.97rem;
+}
+.goal-quote p{margin:0}
+.smart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.smart-item{padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm)}
+.smart-item dt{
+  font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--phase);font-weight:700;margin-bottom:3px;
+}
+.smart-item dd{margin:0;font-size:.88rem;line-height:1.5;color:var(--ink)}
+
+/* ===== Línea de tiempo y ritmo ===== */
+.timeline{list-style:none;margin:18px 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 18px 46px;margin:0}
+.timeline li:last-child{padding-bottom:0}
+.timeline .dot{
+  position:absolute;left:4px;top:2px;width:22px;height:22px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--phase);color:var(--phase);
+  display:grid;place-items:center;font-size:.64rem;font-weight:700;
+}
+.timeline .when{
+  display:block;font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--phase);font-weight:700;margin-bottom:2px;
+}
+.timeline p{margin:0;font-size:.95rem}
+.rhythm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}
+.rhythm .block{
+  padding:8px 12px;border-radius:8px;background:var(--phase-soft);
+  border:1px solid var(--line);font-size:.8rem;font-weight:600;color:var(--ink);
+}
+.rhythm .break{font-size:.72rem;color:var(--muted)}
+.rhythm .long{background:var(--surface-2)}
+.rhythm .note{width:100%;font-size:.78rem;color:var(--muted);margin-top:4px}
+
+/* ===== Botones ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:var(--radius-sm);padding:10px 16px;
+  font:600 .86rem "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent-strong)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent)}
+.btn.ghost{background:transparent}
+.btn.small{padding:7px 11px;font-size:.78rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+
+/* ===== Desplegables ===== */
+details{
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--surface);margin:12px 0;
+}
+summary{
+  cursor:pointer;padding:12px 16px;font-weight:600;color:var(--ink-strong);
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  line-height:1.45;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.1rem;color:var(--accent);line-height:1;flex:none}
+details[open] summary::after{content:"–"}
+details > .details-body{padding:0 16px 16px}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:14px}
+.details-body p:last-child,.details-body ul:last-child,.details-body ol:last-child{margin-bottom:0}
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.guide-box{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px}
+.guide-box h5{
+  margin:0 0 6px;font:700 .68rem/1.2 "Source Sans 3",sans-serif;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--accent-strong);
+}
+.guide-box ul,.guide-box ol{margin:0;padding-left:1.1em;font-size:.86rem}
+.guide-box li{margin:.25em 0}
+
+/* ===== Técnicas ===== */
+.technique{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:96px;
+}
+.technique-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:10px}
+.technique-num{
+  flex:none;width:34px;height:34px;border-radius:9px;
+  display:grid;place-items:center;background:var(--phase-soft);color:var(--phase);
+  font:600 .95rem/1 "Source Serif 4",Georgia,serif;border:1px solid var(--line);
+}
+.technique-head h4{font-size:1.18rem;margin:0}
+.technique-head p{margin:2px 0 0;font-size:.89rem;color:var(--muted)}
+.technique > .callout{margin:14px 0}
+
+/* ===== Relación entre técnicas ===== */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:20px 0}
+.flow-step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:15px}
+.flow-step .n{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--phase);font-weight:700}
+.flow-step h4{margin:4px 0;font-size:1rem}
+.flow-step p{margin:0;font-size:.83rem;color:var(--muted)}
+.flow-arrow{display:grid;place-items:center;color:var(--phase);font-size:1.15rem}
+
+/* ===== Tablas ===== */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-sm);margin:14px 0}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.86rem}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--surface-2);color:var(--ink-strong);font-weight:600}
+tr:last-child td,tr:last-child th{border-bottom:0}
+
+/* ===== Conceptos ===== */
+.concept-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.concept-buttons .btn.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.concept-panel{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px;min-height:96px}
+.concept-panel h4{margin:0 0 5px;color:var(--accent-strong)}
+.concept-panel p{margin:0;font-size:.93rem}
+.quiz-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.quiz-item:last-child{border-bottom:0}
+.quiz-item p{margin:0 0 8px}
+.quiz-options{display:flex;flex-wrap:wrap;gap:8px}
+.quiz-feedback{font-size:.86rem;margin:8px 0 0;min-height:1.2em}
+.quiz-feedback.ok{color:var(--success)}
+.quiz-feedback.warn{color:var(--warning)}
+
+/* ===== Navegación entre secciones ===== */
+.section-nav{display:flex;justify-content:space-between;gap:12px;margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.section-nav a{
+  display:flex;flex-direction:column;gap:2px;padding:12px 16px;max-width:48%;
+  border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);
+  text-decoration:none;
+}
+.section-nav a:hover{border-color:var(--accent)}
+.section-nav .dir{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.section-nav .name{font-weight:600;color:var(--ink-strong);font-size:.9rem}
+.section-nav .next{margin-left:auto;text-align:right}
+.section-nav .placeholder{max-width:48%}
+
+/* ===== Referencias ===== */
+.ref-group{margin:22px 0}
+.ref-group h3{font-size:1.08rem;margin-bottom:8px}
+.refs{list-style:none;padding:0;margin:0}
+.refs li{
+  padding:10px 0 10px 2em;text-indent:-2em;border-bottom:1px solid var(--line);
+  font-size:.9rem;line-height:1.65;
+}
+.refs li:last-child{border-bottom:0}
+.refs a{word-break:break-word}
+.ref-note{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+
+/* ===== Pie y utilidades ===== */
+.backtop{
+  position:fixed;right:20px;bottom:20px;width:42px;height:42px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer;z-index:30;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;
+}
+.backtop.show{opacity:1;pointer-events:auto;transform:none}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);
+  background:var(--ink-strong);color:var(--surface);padding:10px 16px;border-radius:8px;
+  font-size:.84rem;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{
+  border-top:1px solid var(--line);margin-top:40px;padding:26px 0 10px;
+  color:var(--muted);font-size:.8rem;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
+}
+footer a{color:var(--accent-strong)}
+/* ===== Adaptación a pantallas ===== */
+@media (max-width:1100px){
+  .flow{grid-template-columns:1fr 1fr;gap:12px}
+  .flow-arrow{display:none}
+  .flow-step:nth-of-type(4),.flow-step:nth-of-type(8){grid-column:auto}
+}
+@media (max-width:900px){
+  .topbar{display:flex}
+  .sidebar{top:52px;transform:translateX(-100%);transition:transform .25s ease;width:min(86vw,320px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .sidebar.open{transform:none}
+  .main-wrap{margin-left:0;width:100%}
+  main{padding:32px 22px 64px}
+  .route{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow-arrow{display:grid;transform:rotate(90deg);padding:2px 0}
+}
+@media (max-width:760px){
+  .grid-2,.grid-3,.guide-grid,.smart-grid{grid-template-columns:1fr}
+  .hero{padding-top:2px}
+  .hero h1{max-width:100%}
+  .section-nav{flex-direction:column}
+  .section-nav a,.section-nav .placeholder{max-width:100%}
+  .section-nav .next{text-align:left}
+  .phase-head{padding:20px 18px}
+  .card,.technique{padding:19px}
+  .smart-top{flex-wrap:wrap}
+  .smart-top .pill{margin-left:0}
+  .refs li{font-size:.87rem}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  main{padding:26px 16px 56px}
+  .topbar-title{font-size:.84rem}
+  .hero .lead{font-size:1rem}
+  .guiding-question{padding:16px 18px}
+  .guiding-question p{font-size:1.08rem}
+  .timeline li{padding-left:40px}
+  .rhythm .block{font-size:.74rem;padding:6px 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ===== Impresión / PDF ===== */
+@media print{
+  :root{
+    --bg:#fff;--surface:#fff;--surface-2:#f4f4f4;--surface-3:#e5e5e5;
+    --ink:#111;--ink-strong:#000;--muted:#444;--line:#bbb;--shadow:none;
+    --accent:#1f6f78;--accent-strong:#14545c;--accent-soft:#eef6f6;
+    --phase1:#2f6f8f;--phase1-soft:#f1f6f9;--phase2:#2d7a5f;--phase2-soft:#f1f7f3;
+    --phase3:#94622f;--phase3-soft:#f8f4ee;--phase-on:#fff;--success:#1d7a4c;--warning:#9a5b12;
+    color-scheme:light;
+  }
+  body{background:#fff;color:#000;font-size:11pt}
+  .scroll-progress,.topbar,.sidebar,.backdrop,.backtop,.toast,.section-nav,.btn,.skip-link{display:none!important}
+  .main-wrap{margin-left:0;width:100%}
+  main{max-width:none;padding:0}
+  .section,.phase{padding-top:12px;margin-top:12px}
+  .card,.technique,.smart-card,.list-card,.callout,.guiding-question,.phase-head{break-inside:avoid;box-shadow:none}
+  h1,h2,h3,h4,h5{break-after:avoid;color:#000}
+  a{color:#000;text-decoration:none}
+  .quiz-options,.concept-buttons,.btn-row{display:none!important}
+  details{border-color:#bbb}
+  details > .details-body{padding-bottom:10px}
+  .refs li{break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Abrir o cerrar el índice">
+    <span aria-hidden="true">☰</span> <span>Contenido</span>
+  </button>
+  <span class="topbar-title">Guía de autorregulación</span>
+  <button class="icon-btn theme-toggle" id="themeBtnTop" type="button" data-mode="light" aria-label="Cambiar tema">
+    <span class="theme-icon sun" aria-hidden="true">☀</span>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+  </button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Índice de la guía">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">GA</div>
+      <div>
+        <strong>Guía de autorregulación</strong>
+        <span>Aprendizaje autónomo en tres fases</span>
+      </div>
+    </div>
+
+    <nav class="toc" id="toc" aria-label="Secciones de la guía">
+      <p class="toc-label">Apertura</p>
+      <a href="#inicio"><span class="n">01</span> Inicio</a>
+      <a href="#introduccion"><span class="n">02</span> Introducción</a>
+      <p class="toc-label">Fases</p>
+      <a href="#fase-1"><span class="n">1</span> Fase 1 · Planificación</a>
+      <a href="#fase-2"><span class="n">2</span> Fase 2 · Ejecución y monitoreo</a>
+      <a href="#fase-3"><span class="n">3</span> Fase 3 · Autoevaluación y ajustes</a>
+      <p class="toc-label">Cierre</p>
+      <a href="#ia"><span class="n">IA</span> Uso crítico de la IA</a>
+      <a href="#referencias"><span class="n">RF</span> Referencias</a>
+    </nav>
+
+    <div class="side-actions">
+      <button class="btn" id="printBtn" type="button">Imprimir / guardar PDF</button>
+      <button class="btn theme-toggle" id="themeBtnSide" type="button" data-mode="light" aria-label="Cambiar tema">
+        <span class="theme-icon sun" aria-hidden="true">☀</span>
+        <span class="theme-icon moon" aria-hidden="true">☾</span>
+        <span id="themeText">Tema oscuro</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <div class="main-wrap">
+    <main id="contenido">
+
+      <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+        <div class="eyebrow">Técnicas de Aprendizaje Autónomo</div>
+        <h1 id="titulo-principal">Guía interactiva de autorregulación académica</h1>
+        <p class="lead">Una guía para organizar, ejecutar y evaluar mi proceso de estudio en tres fases: planificación, ejecución y monitoreo, y autoevaluación y ajustes.</p>
+        <ul class="hero-meta">
+          <li>Ingeniería en Inteligencia Artificial y Ciencia de Datos</li>
+          <li>Tres fases</li>
+          <li>Plan de tres semanas</li>
+        </ul>
+
+        <div class="route" aria-label="Ruta de las tres fases">
+          <a href="#fase-1">
+            <span class="phase-num">Fase 1</span>
+            <span class="route-title">Planificación</span>
+            <p>Reconozco mis fortalezas y dificultades, defino objetivos SMART y organizo mi tiempo.</p>
+          </a>
+          <a href="#fase-2">
+            <span class="phase-num">Fase 2</span>
+            <span class="route-title">Ejecución y monitoreo</span>
+            <p>Reviso mi avance con lectura crítica, apuntes, paráfrasis y resumen.</p>
+          </a>
+          <a href="#fase-3">
+            <span class="phase-num">Fase 3</span>
+            <span class="route-title">Autoevaluación y ajustes</span>
+            <p>Reviso resultados, reconozco logros y dificultades y propongo mejoras.</p>
+          </a>
+        </div>
+
+        <div class="guiding-question">
+          <span class="label">Pregunta orientadora</span>
+          <p>¿Cómo podemos integrar las técnicas de estudio y las estrategias de autorregulación académica para fortalecer nuestro aprendizaje autónomo en contextos mediados por tecnologías digitales?</p>
+        </div>
+      </section>
+
+      <section class="section" id="introduccion" aria-labelledby="titulo-introduccion">
+        <h2 id="titulo-introduccion">Introducción</h2>
+        <p class="section-intro">El aprendizaje autorregulado es el proceso mediante el cual el estudiante planifica, ejecuta y evalúa su propio aprendizaje. No consiste solo en estudiar más, sino en decidir qué estudiar, cómo hacerlo, qué estrategias funcionan y qué ajustes son necesarios. Según Zimmerman (2002), implica hacerse cargo de las propias metas, la motivación y las acciones de aprendizaje.</p>
+        <p>En la práctica, este proceso se organiza en tres momentos que se repiten: antes de estudiar (planificación), durante el estudio (ejecución y monitoreo) y después de estudiar (autoevaluación y ajuste). Esta guía adopta esas tres fases porque permiten convertir una intención general —«quiero estudiar mejor»— en acciones concretas y verificables.</p>
+
+        <div class="subsection">
+          <h3>¿Por qué es importante para el aprendizaje autónomo?</h3>
+          <p>En la universidad, buena parte del aprendizaje depende de la capacidad de organizar el tiempo, elegir fuentes confiables y revisar si se está comprendiendo. En los entornos virtuales hay mucha información disponible, pero tener acceso a ella no garantiza aprender. El aprendizaje autónomo requiere criterio, constancia y estrategias; la autorregulación permite convertir esas intenciones en acciones concretas y evaluables.</p>
+          <div class="callout">
+            <p>Tener autonomía no significa aprender completamente solo: también implica pedir orientación, consultar fuentes y usar herramientas. Lo importante es tomar decisiones y responsabilizarse del propio aprendizaje.</p>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h3>¿Cómo ayuda esta guía?</h3>
+          <p>Esta guía organiza el proceso en tres fases y reúne los conceptos, estrategias y técnicas necesarios para estudiar de forma autorregulada. La Fase 1 presenta mis fortalezas, dificultades, objetivos SMART y estrategia de tiempo. La Fase 2 explica cómo aplicar la lectura crítica, los apuntes, la paráfrasis y el resumen a un texto académico real, e incluye un ejemplo ilustrativo. La Fase 3 explica cómo evaluar el proceso y proponer ajustes.</p>
+        </div>
+
+        <div class="subsection">
+          <h3>Conceptos clave</h3>
+          <p>El aprendizaje autorregulado se apoya en la motivación, la cognición y la metacognición. Estos conceptos ayudan a entender por qué no basta con leer: también hay que organizar la información y revisar cómo se está aprendiendo.</p>
+          <div class="card">
+            <div class="concept-buttons" role="group" aria-label="Conceptos del aprendizaje autorregulado">
+              <button class="btn small" type="button" data-concept="0" aria-pressed="false">Motivación</button>
+              <button class="btn small" type="button" data-concept="1" aria-pressed="false">Cognición</button>
+              <button class="btn small" type="button" data-concept="2" aria-pressed="false">Metacognición</button>
+              <button class="btn small" type="button" data-concept="3" aria-pressed="false">Estrategias cognitivas</button>
+              <button class="btn small" type="button" data-concept="4" aria-pressed="false">Estrategias metacognitivas</button>
+              <button class="btn small" type="button" data-concept="5" aria-pressed="false">Entornos digitales</button>
+            </div>
+            <div class="concept-panel" id="conceptPanel" aria-live="polite">
+              <h4>Explora los conceptos</h4>
+              <p>Selecciona un concepto para ver su definición y cómo se relaciona con los demás.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <h3>Para comprender mejor</h3>
+          <details>
+            <summary>Aprendizaje autónomo y aprendizaje autorregulado</summary>
+            <div class="details-body">
+              <p><strong>Autónomo:</strong> dirigimos nuestro propio estudio sin depender todo el tiempo de un docente. Si hay docente, nos orienta, pero nosotros nos hacemos responsables. <strong>Autorregulado:</strong> organizamos, realizamos y revisamos nuestro aprendizaje por fases, pensando qué hacer antes, durante y después de estudiar.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Estrategias cognitivas</summary>
+            <div class="details-body">
+              <ul>
+                <li><strong>Lectura comprensiva:</strong> leer para entender las ideas, no solo las palabras.</li>
+                <li><strong>Toma de apuntes:</strong> anotar lo más importante con nuestras palabras.</li>
+                <li><strong>Resúmenes:</strong> reunir las ideas principales en menos palabras.</li>
+                <li><strong>Mapas conceptuales:</strong> mostrar cómo se relacionan los conceptos.</li>
+                <li><strong>Práctica de ejercicios:</strong> aplicar lo aprendido y ver qué falta reforzar.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Estrategias metacognitivas</summary>
+            <div class="details-body">
+              <ul>
+                <li><strong>Establecer objetivos</strong> antes de estudiar.</li>
+                <li><strong>Hacernos preguntas</strong> sobre si estamos entendiendo.</li>
+                <li><strong>Explicar lo aprendido</strong> sin mirar los apuntes.</li>
+                <li><strong>Identificar dificultades</strong> en vez de seguir sin entender.</li>
+                <li><strong>Autoevaluarnos</strong> sin consultar el material.</li>
+              </ul>
+            </div>
+          </details>
+          <details>
+            <summary>Importancia de los entornos digitales</summary>
+            <div class="details-body">
+              <p>En los entornos virtuales tenemos libros digitales, videos y plataformas, y nosotros debemos organizar nuestras actividades. Pero tener mucha información no significa que estemos aprendiendo: hay que buscar, elegir y entender fuentes confiables. Las herramientas digitales, incluida la IA, nos pueden apoyar, pero no reemplazan nuestro esfuerzo. Por ejemplo, un video puede ayudarnos con un tema de programación que no entendemos, pero igual tenemos que practicar el código nosotros.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="subsection">
+          <h3>Cómo usar esta guía</h3>
+          <div class="card">
+            <ol>
+              <li>Recorre las secciones con el índice lateral o con los botones de anterior y siguiente.</li>
+              <li>Los desplegables amplían las explicaciones y las guías de cada técnica.</li>
+              <li>Puedes cambiar entre tema claro y oscuro, imprimir la guía o guardarla como PDF.</li>
+              <li>La guía es de consulta y estudio: no contiene formularios ni registros que debas completar para avanzar.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+            <section class="section phase" id="fase-1" data-phase="1" aria-labelledby="titulo-fase1">
+        <div class="phase-head">
+          <span class="phase-badge">Fase 1</span>
+          <h2 id="titulo-fase1">Planificación</h2>
+          <p>Antes de empezar a estudiar, reconocer mis fortalezas y dificultades me permite saber qué hago bien, qué necesito mejorar y qué estrategias elegir. En esta fase defino metas específicas, organizo mi tiempo y establezco prioridades. Según Zimmerman (2002), la planificación incluye el establecimiento de metas, la selección de estrategias y la organización del tiempo y la atención.</p>
+          <div class="phase-route" aria-label="Ubicación dentro de las fases">
+            <span class="current">01 Planificación</span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span>02 Ejecución y monitoreo</span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span>03 Autoevaluación y ajustes</span>
+          </div>
+        </div>
+
+        <div class="subsection" id="fortalezas">
+          <h3><span class="letter">A.</span> Identificación de mis fortalezas</h3>
+          <p>Estas son las fortalezas que reconozco en mi forma de estudiar:</p>
+          <div class="grid-2">
+            <article class="list-card strength"><span class="mark" aria-hidden="true">✓</span><p>Aprendo mejor cuando escucho explicaciones.</p></article>
+            <article class="list-card strength"><span class="mark" aria-hidden="true">✓</span><p>Tengo curiosidad por aprender y profundizar en los temas.</p></article>
+            <article class="list-card strength"><span class="mark" aria-hidden="true">✓</span><p>Después de recibir explicaciones, intento resolver las actividades por mi cuenta.</p></article>
+            <article class="list-card strength"><span class="mark" aria-hidden="true">✓</span><p>Utilizo cuestionarios y pequeños exámenes para comprobar cuánto he aprendido.</p></article>
+            <article class="list-card strength"><span class="mark" aria-hidden="true">✓</span><p>Busco diferentes recursos, como videos y explicaciones, hasta comprender un tema.</p></article>
+            <article class="list-card strength"><span class="mark" aria-hidden="true">✓</span><p>Soy constante con mis actividades de estudio.</p></article>
+          </div>
+          <p class="ref-note">Estas fortalezas son la base para elegir estrategias. Por ejemplo, puedo apoyarme en explicaciones y videos, y usar cuestionarios para comprobar lo que aprendo.</p>
+        </div>
+
+        <div class="subsection" id="dificultades">
+          <h3><span class="letter">B.</span> Identificación de mis dificultades</h3>
+          <p>También reconozco las dificultades que quiero atender durante este proceso:</p>
+          <div class="grid-2">
+            <article class="list-card difficulty"><span class="mark" aria-hidden="true">→</span><p>Me cuesta comprender algunos textos, especialmente cuando son largos.</p></article>
+            <article class="list-card difficulty"><span class="mark" aria-hidden="true">→</span><p>A veces me distraigo mientras leo o estudio.</p></article>
+            <article class="list-card difficulty"><span class="mark" aria-hidden="true">→</span><p>Quiero mejorar la organización de mis apuntes.</p></article>
+            <article class="list-card difficulty"><span class="mark" aria-hidden="true">→</span><p>Necesito fortalecer mi capacidad para explicar lo que comprendo con mis propias palabras.</p></article>
+          </div>
+          <p class="ref-note">Reconocerlas permite elegir estrategias concretas. La lectura por partes, los descansos y la paráfrasis se trabajan en la Fase 2.</p>
+        </div>
+
+        <div class="subsection" id="objetivos-smart">
+          <h3><span class="letter">C.</span> Mis tres objetivos SMART</h3>
+          <p>Estos son mis tres objetivos para las próximas tres semanas. Los plazos y las cantidades se mantienen tal como los definí. Cada uno se explica con los cinco criterios SMART: específico, medible, alcanzable, relevante y temporal.</p>
+
+          <article class="card smart-card">
+            <div class="smart-top">
+              <div class="smart-num" aria-hidden="true">01</div>
+              <h4>Mejorar mi comprensión lectora</h4>
+              <span class="pill">3 semanas</span>
+            </div>
+            <div class="goal-quote">
+              <p>Durante las próximas tres semanas leeré un texto académico corto durante 15 minutos, tres veces por semana. Después escribiré su idea principal en tres o cuatro oraciones para practicar mi comprensión.</p>
+            </div>
+            <dl class="smart-grid">
+              <div class="smart-item"><dt>Específico</dt><dd>Leer un texto académico corto y escribir su idea principal.</dd></div>
+              <div class="smart-item"><dt>Medible</dt><dd>15 minutos, tres veces por semana, y una idea principal en tres o cuatro oraciones.</dd></div>
+              <div class="smart-item"><dt>Alcanzable</dt><dd>Sesiones cortas y un solo texto por sesión.</dd></div>
+              <div class="smart-item"><dt>Relevante</dt><dd>Practica la comprensión lectora necesaria para estudiar en la universidad.</dd></div>
+              <div class="smart-item"><dt>Temporal</dt><dd>Durante las próximas tres semanas.</dd></div>
+            </dl>
+          </article>
+
+          <article class="card smart-card">
+            <div class="smart-top">
+              <div class="smart-num" aria-hidden="true">02</div>
+              <h4>Fortalecer mi toma de apuntes</h4>
+              <span class="pill">3 semanas</span>
+            </div>
+            <div class="goal-quote">
+              <p>Durante las próximas tres semanas realizaré apuntes de dos sesiones de estudio por semana, utilizando palabras clave y un máximo de cinco ideas principales por tema.</p>
+            </div>
+            <dl class="smart-grid">
+              <div class="smart-item"><dt>Específico</dt><dd>Tomar apuntes de dos sesiones de estudio por semana, con palabras clave y un máximo de cinco ideas principales por tema.</dd></div>
+              <div class="smart-item"><dt>Medible</dt><dd>Dos sesiones por semana y un máximo de cinco ideas principales por tema.</dd></div>
+              <div class="smart-item"><dt>Alcanzable</dt><dd>La cantidad de ideas está limitada y la estructura es sencilla.</dd></div>
+              <div class="smart-item"><dt>Relevante</dt><dd>Mejora la organización de mis apuntes, una de las dificultades que identifico.</dd></div>
+              <div class="smart-item"><dt>Temporal</dt><dd>Durante las próximas tres semanas.</dd></div>
+            </dl>
+          </article>
+
+          <article class="card smart-card">
+            <div class="smart-top">
+              <div class="smart-num" aria-hidden="true">03</div>
+              <h4>Comprobar mi aprendizaje</h4>
+              <span class="pill">3 semanas</span>
+            </div>
+            <div class="goal-quote">
+              <p>Durante las próximas tres semanas haré un cuestionario de cinco preguntas sobre los temas estudiados, al menos dos veces por semana. Revisaré mis respuestas para identificar qué debo repasar.</p>
+            </div>
+            <dl class="smart-grid">
+              <div class="smart-item"><dt>Específico</dt><dd>Hacer un cuestionario de cinco preguntas sobre los temas estudiados y revisar las respuestas.</dd></div>
+              <div class="smart-item"><dt>Medible</dt><dd>Cinco preguntas, al menos dos veces por semana, con revisión de las respuestas.</dd></div>
+              <div class="smart-item"><dt>Alcanzable</dt><dd>Los cuestionarios son cortos y se centran en lo que ya estudié.</dd></div>
+              <div class="smart-item"><dt>Relevante</dt><dd>Permite comprobar el aprendizaje e identificar qué debo repasar.</dd></div>
+              <div class="smart-item"><dt>Temporal</dt><dd>Durante las próximas tres semanas.</dd></div>
+            </dl>
+          </article>
+
+          <p class="ref-note">Estos tres objetivos se aplicarán durante las tres semanas y se revisarán en la Fase 3.</p>
+        </div>
+
+        <div class="subsection" id="administracion-tiempo">
+          <h3><span class="letter">D.</span> Estrategia de administración del tiempo</h3>
+          <div class="card">
+            <p><strong>Mi estrategia consiste en organizar mis sesiones de estudio según las actividades universitarias que tenga pendientes, estableciendo prioridades y distribuyendo el trabajo durante la semana.</strong></p>
+            <h4>Acciones</h4>
+            <ol class="timeline">
+              <li><span class="dot" aria-hidden="true">1</span><span class="when">Inicio de la semana</span><p>Al comenzar la semana revisaré mis actividades y estableceré prioridades.</p></li>
+              <li><span class="dot" aria-hidden="true">2</span><span class="when">Durante la semana</span><p>Estudiaré en sesiones de 25 minutos seguidas de descansos de 5 minutos.</p></li>
+              <li><span class="dot" aria-hidden="true">3</span><span class="when">Durante la semana</span><p>Después de cuatro sesiones realizaré una pausa más larga.</p></li>
+              <li><span class="dot" aria-hidden="true">4</span><span class="when">Durante la semana</span><p>Aprovecharé los descansos para caminar, tomar agua o alejarme de las pantallas.</p></li>
+              <li><span class="dot" aria-hidden="true">5</span><span class="when">Todos los días</span><p>Procuraré dormir entre 8 y 10 horas cada noche.</p></li>
+              <li><span class="dot" aria-hidden="true">6</span><span class="when">Cuando sea necesario</span><p>Ajustaré mi planificación cuando tenga actividades que requieran más tiempo.</p></li>
+              <li><span class="dot" aria-hidden="true">7</span><span class="when">Cierre de semana</span><p>Al finalizar la semana revisaré mis avances y reorganizaré las tareas pendientes.</p></li>
+            </ol>
+            <h4>Ritmo de estudio</h4>
+            <div class="rhythm" aria-label="Esquema del ritmo de estudio">
+              <span class="block">25 min estudio</span><span class="break">5 min</span>
+              <span class="block">25 min estudio</span><span class="break">5 min</span>
+              <span class="block">25 min estudio</span><span class="break">5 min</span>
+              <span class="block">25 min estudio</span><span class="break">→</span>
+              <span class="block long">Pausa más larga</span>
+              <span class="pill">8–10 h de sueño</span>
+              <span class="note">Los descansos se aprovechan para caminar, tomar agua o alejarme de las pantallas.</span>
+            </div>
+            <p class="ref-note">La estrategia es una guía flexible: si cambian las circunstancias, puedo ajustarla.</p>
+          </div>
+        </div>
+
+        <nav class="section-nav" aria-label="Navegación de la Fase 1">
+          <a href="#introduccion"><span class="dir">Anterior</span><span class="name">Introducción</span></a>
+          <a class="next" href="#fase-2"><span class="dir">Siguiente</span><span class="name">Fase 2 · Ejecución y monitoreo</span></a>
+        </nav>
+      </section>
+
+            <section class="section phase" id="fase-2" data-phase="2" aria-labelledby="titulo-fase2">
+        <div class="phase-head">
+          <span class="phase-badge">Fase 2</span>
+          <h2 id="titulo-fase2">Ejecución y monitoreo</h2>
+          <p>Esta fase está destinada a aplicar las técnicas de estudio sobre un texto académico real de mi carrera. Primero selecciono el texto; luego trabajo la lectura crítica, los apuntes, la paráfrasis y el resumen; finalmente reviso mi avance y el cumplimiento de los tres objetivos SMART. Aquí se explican las técnicas y se incluye un ejemplo ilustrativo para orientar el trabajo.</p>
+          <div class="phase-route" aria-label="Ubicación dentro de las fases">
+            <span>01 Planificación</span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span class="current">02 Ejecución y monitoreo</span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span>03 Autoevaluación y ajustes</span>
+          </div>
+        </div>
+
+        <div class="subsection" id="seleccion-texto">
+          <h3><span class="letter">A.</span> Selección del texto académico</h3>
+          <p>El texto debe estar relacionado con Ingeniería en Inteligencia Artificial o Ciencia de Datos. Antes de empezar, identifico su autor, año, título y publicación o enlace, y la razón por la que lo elijo.</p>
+          <div class="callout warning">
+            <p>No debo inventar una referencia ni atribuir información a una fuente que no he consultado. Si falta un dato, lo verifico en la fuente original.</p>
+          </div>
+
+          <details>
+            <summary>Ejemplo ilustrativo disponible (no es mi texto seleccionado)</summary>
+            <div class="details-body">
+              <p>El siguiente artículo se conserva como ejemplo de un texto académico relacionado con inteligencia artificial. <strong>No sustituye el texto académico que debo trabajar en esta fase.</strong></p>
+              <p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). Attention is all you need. <i>Advances in Neural Information Processing Systems</i>, 30. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">https://arxiv.org/abs/1706.03762</a></p>
+              <p class="ref-note">El artículo está en inglés. Si lo uso, debo leerlo y parafrasearlo sin cambiar el sentido. Las ideas que aparecen a continuación son solo una guía de lo que se puede observar en el resumen; no sustituyen la lectura del texto real.</p>
+              <ul>
+                <li><strong>Lectura crítica:</strong> el artículo propone el Transformer, una arquitectura que usa solo mecanismos de atención, y la prueba en traducción automática. Para evaluarlo nos preguntamos: ¿quién lo publica?, ¿qué evidencia presentan?, ¿otros trabajos la respaldan?</li>
+                <li><strong>Apuntes:</strong> «Transformer = arquitectura solo con atención (sin recurrencia ni convolución). Pregunta: ¿qué ventaja buscan frente a los modelos anteriores?».</li>
+                <li><strong>Paráfrasis:</strong> «Los autores reemplazan las redes recurrentes y convolucionales por una arquitectura hecha únicamente con atención».</li>
+                <li><strong>Resumen:</strong> «Se propone una arquitectura de atención pura y se prueba en traducción automática».</li>
+                <li><strong>Análisis:</strong> «La propuesta cambia la forma de trabajar con secuencias; para valorarla habría que revisar sus resultados, sus costos y si otros estudios los confirman».</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="subsection" id="aplicacion-tecnicas">
+          <h3><span class="letter">B.</span> Aplicación de técnicas de estudio</h3>
+          <p>Cada técnica incluye una explicación, una guía breve con pasos, errores frecuentes y recomendaciones. El ejemplo ilustrativo de la sección anterior muestra cómo se relacionan.</p>
+
+          <article class="technique" id="tecnica-lectura">
+            <div class="technique-head">
+              <div class="technique-num" aria-hidden="true">1</div>
+              <div>
+                <h4>Lectura crítica</h4>
+                <p>Identificar el tema, las ideas principales, los argumentos y la intención del autor.</p>
+              </div>
+            </div>
+            <p>La lectura crítica es leer de forma activa: no solo pasar los ojos por las palabras, sino entender lo que dice el texto, preguntarnos si sus argumentos son buenos y sacar nuestras propias ideas. Sirve para diferenciar hechos de opiniones y revisar si la evidencia es sólida, algo muy útil con tanta información en internet.</p>
+            <details>
+              <summary>Guía breve: pasos, errores frecuentes y recomendaciones</summary>
+              <div class="details-body">
+                <div class="guide-grid">
+                  <div class="guide-box">
+                    <h5>Pasos para aplicarla</h5>
+                    <ol>
+                      <li>Antes de leer, decidir para qué leemos y qué queremos encontrar.</li>
+                      <li>Leer y marcar la idea principal y las ideas secundarias que la apoyan.</li>
+                      <li>Buscar el argumento: qué afirma el autor y con qué lo respalda.</li>
+                      <li>Interpretar la información y revisar la fuente (autor, revista, año).</li>
+                      <li>Mientras leemos, preguntarnos si estamos entendiendo; si no, releer o buscar ayuda.</li>
+                    </ol>
+                  </div>
+                  <div class="guide-box">
+                    <h5>Errores frecuentes</h5>
+                    <ul>
+                      <li>Leer sin saber para qué.</li>
+                      <li>Creer todo lo que dice un texto sin revisar la evidencia.</li>
+                      <li>Mezclar hechos con opiniones.</li>
+                      <li>Subrayar casi todo el texto.</li>
+                    </ul>
+                  </div>
+                  <div class="guide-box">
+                    <h5>Recomendaciones</h5>
+                    <ul>
+                      <li>Escribir un par de preguntas antes de empezar a leer.</li>
+                      <li>Comparar con otras fuentes confiables.</li>
+                      <li>Probar si entendimos explicando el texto sin mirarlo.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>Análisis personal y conclusión</summary>
+              <div class="details-body">
+                <p>El análisis es una profundización de la lectura crítica: interpreta, relaciona conceptos y formula una conclusión propia.</p>
+              </div>
+            </details>
+          </article>
+
+          <article class="technique" id="tecnica-apuntes">
+            <div class="technique-head">
+              <div class="technique-num" aria-hidden="true">2</div>
+              <div>
+                <h4>Toma de apuntes</h4>
+                <p>Registrar palabras clave, conceptos importantes y ejemplos.</p>
+              </div>
+            </div>
+            <p>Tomar apuntes no es copiar todo lo que dice el profesor o el texto. Es elegir lo importante, organizarlo y escribirlo de una forma que después nos sirva para estudiar. Al hacerlo pensamos más en la información que si solo copiáramos. Un buen apunte relaciona lo nuevo con lo que ya sabemos y queda como material propio para repasar.</p>
+            <details>
+              <summary>Guía breve: pasos, errores frecuentes y recomendaciones</summary>
+              <div class="details-body">
+                <div class="guide-grid">
+                  <div class="guide-box">
+                    <h5>Pasos para aplicarla</h5>
+                    <ol>
+                      <li>Dejar márgenes o espacios para completar después.</li>
+                      <li>Identificar los conceptos importantes y las palabras clave.</li>
+                      <li>Escribir la idea principal con nuestras palabras.</li>
+                      <li>Relacionar los conceptos con esquemas, flechas o dibujos.</li>
+                      <li>Organizar con títulos y revisar los apuntes después de estudiar.</li>
+                    </ol>
+                  </div>
+                  <div class="guide-box">
+                    <h5>Errores frecuentes</h5>
+                    <ul>
+                      <li>Copiar todo palabra por palabra.</li>
+                      <li>No volver a leer los apuntes.</li>
+                      <li>Tener apuntes desordenados, sin relación entre conceptos.</li>
+                    </ul>
+                  </div>
+                  <div class="guide-box">
+                    <h5>Recomendaciones</h5>
+                    <ul>
+                      <li>Combinar palabras con esquemas o dibujos.</li>
+                      <li>Completar los apuntes después de la clase.</li>
+                      <li>Usarlos para autoevaluarnos: ¿puedo explicarlos sin mirarlos?</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <p class="ref-note">Para el objetivo 2, procura usar palabras clave y un máximo de cinco ideas principales por tema.</p>
+          </article>
+
+                    <article class="technique" id="tecnica-parafrasis">
+            <div class="technique-head">
+              <div class="technique-num" aria-hidden="true">3</div>
+              <div>
+                <h4>Paráfrasis</h4>
+                <p>Explicar una idea del texto con palabras propias sin alterar su significado.</p>
+              </div>
+            </div>
+            <p>Parafrasear es decir una idea de otra persona con nuestras propias palabras y nuestra propia estructura, sin cambiar su significado. No basta con cambiar algunas palabras por sinónimos: primero hay que entender la idea y luego reescribirla. La diferencia con copiar es que copiar deja las mismas palabras y la misma estructura del autor, mientras que parafrasear cambia la forma pero conserva el sentido. Aun así, hay que citar la fuente.</p>
+            <details>
+              <summary>Guía breve: pasos, errores frecuentes y recomendaciones</summary>
+              <div class="details-body">
+                <div class="guide-grid">
+                  <div class="guide-box">
+                    <h5>Pasos para aplicarla</h5>
+                    <ol>
+                      <li>Leer hasta entender bien la idea completa.</li>
+                      <li>Cerrar el texto y explicar la idea como se la contaríamos a un compañero.</li>
+                      <li>Cambiar la estructura de la oración, no solo algunas palabras.</li>
+                      <li>Comparar con el original para ver si el significado sigue igual.</li>
+                      <li>Citar la fuente.</li>
+                    </ol>
+                  </div>
+                  <div class="guide-box">
+                    <h5>Errores frecuentes</h5>
+                    <ul>
+                      <li>Cambiar solo sinónimos.</li>
+                      <li>Cambiar el significado de la idea.</li>
+                      <li>Olvidar citar la fuente.</li>
+                    </ul>
+                  </div>
+                  <div class="guide-box">
+                    <h5>Recomendaciones</h5>
+                    <ul>
+                      <li>Usar conectores para que la idea quede clara.</li>
+                      <li>Revisar tres cosas: que sea fiel a la idea original, que esté en nuestras palabras y que no sea plagio.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <article class="technique" id="tecnica-resumen">
+            <div class="technique-head">
+              <div class="technique-num" aria-hidden="true">4</div>
+              <div>
+                <h4>Resumen</h4>
+                <p>Presentar las ideas fundamentales del texto de manera breve y coherente.</p>
+              </div>
+            </div>
+            <p>El resumen es una versión más corta de un texto que deja solo las ideas principales. Se parece a la paráfrasis, pero la paráfrasis reescribe una idea con casi la misma extensión, mientras que el resumen la reduce. Por eso en el resumen importa más sintetizar que explicarlo todo.</p>
+            <details>
+              <summary>Guía breve: pasos, errores frecuentes y recomendaciones</summary>
+              <div class="details-body">
+                <div class="guide-grid">
+                  <div class="guide-box">
+                    <h5>Pasos para aplicarla</h5>
+                    <ol>
+                      <li>Identificar las ideas principales y dejar los detalles.</li>
+                      <li>Ordenar las ideas: cuál apoya a cuál.</li>
+                      <li>Escribirlas con nuestras palabras, de forma breve y conectada.</li>
+                      <li>Revisar que no falte ninguna idea importante ni sobre información.</li>
+                    </ol>
+                  </div>
+                  <div class="guide-box">
+                    <h5>Errores frecuentes</h5>
+                    <ul>
+                      <li>Copiar frases completas del texto.</li>
+                      <li>Incluir ejemplos y detalles que no hacen falta.</li>
+                      <li>Poner opiniones propias (eso va en el análisis).</li>
+                    </ul>
+                  </div>
+                  <div class="guide-box">
+                    <h5>Recomendaciones</h5>
+                    <ul>
+                      <li>Comprobar que quede bastante más corto que el original.</li>
+                      <li>Apoyarse en los apuntes y en la paráfrasis.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <p class="ref-note">Debe ser más corto que el texto original y conservar las ideas fundamentales.</p>
+          </article>
+
+          <details>
+            <summary>Herramientas TIC sugeridas en el material</summary>
+            <div class="details-body">
+              <ul>
+                <li><strong>Lectura crítica:</strong> Kahoot!, Quizizz, Google Forms, Padlet, Canva.</li>
+                <li><strong>Apuntes:</strong> Miro, Canva, Padlet, Google Slides, Quizizz.</li>
+                <li><strong>Paráfrasis, resumen y análisis:</strong> Google Docs, Canva, Genially, Kahoot!, Padlet.</li>
+                <li><strong>Planificación:</strong> Miro, Google Sheets, Canva, Google Forms, draw.io.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="subsection" id="relacion-tecnicas">
+          <h3><span class="letter">C.</span> Relación entre las técnicas</h3>
+          <p>Las cuatro técnicas se complementan y conviene aplicarlas en orden, aunque el proceso puede volver atrás si algo no se entiende.</p>
+          <div class="flow" aria-label="Relación entre lectura crítica, apuntes, paráfrasis y resumen">
+            <div class="flow-step">
+              <span class="n">Paso 1</span>
+              <h4>Lectura crítica</h4>
+              <p>Permite comprender y analizar la información.</p>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step">
+              <span class="n">Paso 2</span>
+              <h4>Toma de apuntes</h4>
+              <p>Ayuda a organizar las ideas importantes.</p>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step">
+              <span class="n">Paso 3</span>
+              <h4>Paráfrasis</h4>
+              <p>Permite comprobar que comprendí lo leído.</p>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step">
+              <span class="n">Paso 4</span>
+              <h4>Resumen</h4>
+              <p>Permite sintetizar la información.</p>
+            </div>
+          </div>
+          <div class="card card-subtle">
+            <p>La lectura crítica permite comprender y analizar la información. Los apuntes ayudan a organizar las ideas importantes. La paráfrasis permite comprobar que comprendí lo leído. El resumen permite sintetizar la información.</p>
+            <p>Si una técnica falla, las siguientes pierden calidad: sin una lectura atenta, los apuntes quedan incompletos; sin apuntes organizados, cuesta construir una paráfrasis fiel; y sin una paráfrasis clara, el resumen puede quedarse en una copia de frases. Por eso conviene revisar el proceso completo y volver a la etapa anterior cuando sea necesario.</p>
+          </div>
+        </div>
+
+        <div class="subsection" id="monitoreo">
+          <h3><span class="letter">D.</span> Monitoreo del aprendizaje</h3>
+          <p>Monitorear es revisar, mientras estudio, si de verdad estoy comprendiendo. Si veo que no, cambio de estrategia o pido ayuda. Estos son los mecanismos que puedo usar para revisar mi progreso:</p>
+          <div class="card">
+            <ul>
+              <li>Comprobar si puedo explicar el tema sin consultar el texto.</li>
+              <li>Revisar mis apuntes para identificar información incompleta.</li>
+              <li>Realizar cuestionarios de autoevaluación.</li>
+              <li>Identificar los temas que necesito repasar.</li>
+              <li>Revisar el cumplimiento de los tres objetivos SMART al final de cada semana.</li>
+            </ul>
+          </div>
+
+          <p>El monitoreo se apoya en las evidencias del trabajo y en la comparación entre lo planificado y lo realizado. Al final de cada semana puedo revisar qué avancé, qué quedó pendiente y qué ajustaré en la semana siguiente.</p>
+
+          <details>
+            <summary>Preguntas para comprobar la comprensión</summary>
+            <div class="details-body">
+              <ul>
+                <li>¿Puedo explicar con mis palabras la idea principal, sin mirar el texto?</li>
+                <li>¿Qué argumento ofrece el autor y con qué evidencia?</li>
+                <li>¿Qué concepto no comprendo y qué haré para resolverlo?</li>
+                <li>¿Necesito cambiar mi estrategia? ¿Por cuál?</li>
+                <li>¿Qué se me dificultó y cuándo?</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Criterios para revisar mis evidencias</summary>
+            <div class="details-body">
+              <ul>
+                <li>Puedo explicar la idea principal sin mirar el texto.</li>
+                <li>Mi paráfrasis no copia frases del original.</li>
+                <li>Mi resumen es más corto que el texto y conserva lo esencial.</li>
+                <li>Mi análisis incluye una conclusión propia.</li>
+                <li>Anoté los conceptos que no entendí.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Práctica rápida: ¿qué técnica es?</summary>
+            <div class="details-body">
+              <div id="quizRoot"></div>
+            </div>
+          </details>
+
+          <details>
+            <summary>Planificación de la ejecución</summary>
+            <div class="details-body">
+              <p>Antes de aplicar las técnicas conviene tener claras estas decisiones:</p>
+              <ul>
+                <li>¿Qué estrategia utilizaré para estudiar?</li>
+                <li>¿Cómo voy a organizar la información?</li>
+                <li>¿Qué haré si encuentro algo que no comprendo?</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <nav class="section-nav" aria-label="Navegación de la Fase 2">
+          <a href="#fase-1"><span class="dir">Anterior</span><span class="name">Fase 1 · Planificación</span></a>
+          <a class="next" href="#fase-3"><span class="dir">Siguiente</span><span class="name">Fase 3 · Autoevaluación y ajustes</span></a>
+        </nav>
+      </section>
+
+            <section class="section phase" id="fase-3" data-phase="3" aria-labelledby="titulo-fase3">
+        <div class="phase-head">
+          <span class="phase-badge">Fase 3</span>
+          <h2 id="titulo-fase3">Autoevaluación y ajustes</h2>
+          <p>Esta fase se completa cuando hayan transcurrido las tres semanas. Aquí se explica cómo revisar qué logré, qué estrategias funcionaron y qué cambios conviene hacer. La autoevaluación debe basarse en el trabajo realizado, no en una impresión inmediata.</p>
+          <div class="phase-route" aria-label="Ubicación dentro de las fases">
+            <span>01 Planificación</span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span>02 Ejecución y monitoreo</span>
+            <span class="arrow" aria-hidden="true">→</span>
+            <span class="current">03 Autoevaluación y ajustes</span>
+          </div>
+        </div>
+
+        <div class="subsection" id="evaluacion-aprendizaje">
+          <h3><span class="letter">A.</span> Evaluación de mi aprendizaje</h3>
+          <p>La evaluación compara lo planificado con lo realizado. Se apoya en las evidencias de la Fase 2 y en el cumplimiento de los objetivos SMART. No se trata de calificar el esfuerzo, sino de identificar qué funcionó y qué necesita ajuste.</p>
+          <div class="card">
+            <h4>Preguntas para orientar la autoevaluación</h4>
+            <ul>
+              <li>¿Qué técnicas de estudio me funcionaron mejor y por qué?</li>
+              <li>¿Mejoró mi comprensión lectora? ¿Qué evidencia tengo?</li>
+              <li>¿Logré organizar mejor mis apuntes? ¿Qué cambió?</li>
+              <li>¿Los cuestionarios me ayudaron a identificar mis dificultades? ¿Cómo?</li>
+            </ul>
+          </div>
+          <div class="callout">
+            <p>Para valorar cada técnica puedo usar una escala de 1 a 5 y justificar la valoración con la experiencia de las tres semanas, no con una impresión inmediata.</p>
+          </div>
+        </div>
+
+        <div class="subsection" id="logros-dificultades">
+          <h3><span class="letter">B.</span> Logros y dificultades</h3>
+          <p>La revisión de logros y dificultades permite reconocer avances y obstáculos. Conviene apoyarse en evidencias concretas y no solo en la sensación de haber estudiado.</p>
+          <div class="card">
+            <ul>
+              <li>Objetivos que cumplí y evidencia que lo demuestra.</li>
+              <li>Objetivos que no completé y causas que explican por qué.</li>
+              <li>Dificultades que aparecieron durante las tres semanas.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="subsection" id="propuestas-mejora">
+          <h3><span class="letter">C.</span> Propuestas de mejora</h3>
+          <p>Los ajustes deben ser concretos y aplicables a la próxima vez que estudie. Pueden referirse al tiempo, a las técnicas, a los recursos o a la forma de monitorear el avance.</p>
+          <div class="callout">
+            <p>Una propuesta de mejora es útil cuando indica qué cambiaré, por qué lo cambiaré y cómo comprobaré si el cambio funciona.</p>
+          </div>
+
+          <details>
+            <summary>Recomendaciones generales para mejorar mi aprendizaje</summary>
+            <div class="details-body">
+              <ul>
+                <li>Antes de empezar, identificar qué necesitamos aprender y ponernos un objetivo.</li>
+                <li>Organizar el tiempo y dividir los temas difíciles en partes pequeñas.</li>
+                <li>Usar distintos recursos y estrategias para entender.</li>
+                <li>Practicar con ejercicios y actividades.</li>
+                <li>Preguntarnos todo el tiempo si estamos entendiendo.</li>
+                <li>Reconocer las dificultades y buscar soluciones.</li>
+                <li>Revisar los resultados y cambiar las estrategias que no funcionan.</li>
+                <li>Ser constantes y no dejar todo para última hora.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <nav class="section-nav" aria-label="Navegación de la Fase 3">
+          <a href="#fase-2"><span class="dir">Anterior</span><span class="name">Fase 2 · Ejecución y monitoreo</span></a>
+          <a class="next" href="#ia"><span class="dir">Siguiente</span><span class="name">Uso crítico y responsable de la IA</span></a>
+        </nav>
+      </section>
+
+      <section class="section" id="ia" aria-labelledby="titulo-ia">
+        <div class="section-kicker">Sección obligatoria de la actividad</div>
+        <h2 id="titulo-ia">Uso crítico y responsable de la inteligencia artificial</h2>
+        <p class="section-intro">Durante la elaboración de esta guía utilicé herramientas de inteligencia artificial como apoyo, no como sustituto de mi trabajo. A continuación explico de forma transparente cómo las usé y qué papel tuvo cada una.</p>
+
+        <div class="grid-2">
+          <article class="card">
+            <h4>1. Desarrollo del código</h4>
+            <p>El código de la página web fue desarrollado por mí. Me encargué de construir la estructura, escribir el código y organizar los diferentes elementos de la página.</p>
+          </article>
+          <article class="card">
+            <h4>2. Apoyo de OpenCode</h4>
+            <p>Utilicé OpenCode como herramienta de apoyo para revisar el código que había desarrollado. OpenCode me ayudó a identificar errores, corregir problemas y mejorar algunos aspectos técnicos del proyecto.</p>
+          </article>
+          <article class="card">
+            <h4>3. Uso de ChatGPT</h4>
+            <p>Utilicé ChatGPT como apoyo para comprender las instrucciones de la actividad, organizar mis ideas, formular objetivos SMART y estructurar el contenido de la guía.</p>
+          </article>
+          <article class="card">
+            <h4>4. Revisión y responsabilidad personal</h4>
+            <p>Revisé las sugerencias proporcionadas por las herramientas de inteligencia artificial y decidí cuáles eran adecuadas para mi proyecto. La elaboración del contenido, las decisiones finales y la revisión del resultado estuvieron bajo mi responsabilidad.</p>
+          </article>
+        </div>
+
+        <div class="callout success">
+          <p>La IA fue utilizada como herramienta de apoyo. Las decisiones finales y la revisión del contenido son mías. No presenté texto generado por IA como si fuera solo mío: esta sección deja constancia del uso y de sus límites.</p>
+        </div>
+
+        <div class="card">
+          <h4>Registro documentado</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Herramienta</th><th scope="col">Uso documentado</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">ChatGPT</th><td>Apoyo para comprender las instrucciones de la actividad, organizar ideas, formular los objetivos SMART y estructurar el contenido de la guía.</td></tr>
+                <tr><th scope="row">OpenCode</th><td>Apoyo para revisar el código que yo había desarrollado, identificar errores, corregir problemas y mejorar algunos aspectos técnicos.</td></tr>
+                <tr><th scope="row">Mi trabajo</th><td>Desarrollo del código, elaboración del contenido, selección de las sugerencias, decisiones finales y revisión del resultado.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Criterios de uso responsable</h3>
+          <p>El uso de la inteligencia artificial en esta guía se rige por estos criterios:</p>
+          <ul>
+            <li>Entiendo y puedo explicar lo que la IA me entregó.</li>
+            <li>Modifiqué el contenido con mis ideas y mi criterio.</li>
+            <li>Verifiqué los datos clave en fuentes confiables.</li>
+            <li>Declaré la herramienta y cómo la usé.</li>
+            <li>No presenté texto generado como si fuera solo mío.</li>
+          </ul>
+        </div>
+
+        <nav class="section-nav" aria-label="Navegación hacia las referencias">
+          <a href="#fase-3"><span class="dir">Anterior</span><span class="name">Fase 3 · Autoevaluación y ajustes</span></a>
+          <a class="next" href="#referencias"><span class="dir">Siguiente</span><span class="name">Referencias bibliográficas</span></a>
+        </nav>
+      </section>
+
+            <section class="section" id="referencias" aria-labelledby="titulo-referencias">
+        <h2 id="titulo-referencias">Referencias bibliográficas</h2>
+        <p class="section-intro">Se conservan las referencias del material del curso y la fuente externa del ejemplo. La presentación se unificó en formato APA 7 cuando los datos disponibles lo permitieron. No se añadieron autores, títulos, fechas ni enlaces que no estuvieran documentados.</p>
+
+        <div class="ref-group">
+          <h3>Material del curso</h3>
+          <ul class="refs">
+            <li>Universidad del Cauca. (s. f.). <i>Fundamentos del aprendizaje autónomo | SISGA</i> [Material de estudio]. Campus Virtual.</li>
+            <li>Universidad del Cauca. (s. f.). <i>Técnicas de lectura crítica y comprensión lectora | SISGA</i> [Material de estudio]. Sistema de Gestión del Aprendizaje, curso Técnicas de Aprendizaje Autónomo. <a href="https://www.unicauca.edu.co/campusvirtual/mod/book/tool/print/index.php?id=5444" target="_blank" rel="noopener">https://www.unicauca.edu.co/campusvirtual/mod/book/tool/print/index.php?id=5444</a> (acceso restringido al campus virtual).</li>
+          </ul>
+        </div>
+
+        <div class="ref-group">
+          <h3>Bibliografía citada en el material del curso</h3>
+          <p class="ref-note">Los datos se conservan tal como aparecen en el material. En algunos casos no fue posible completar volumen, número o páginas.</p>
+          <ul class="refs">
+            <li>Alonso, C. M. (1992). <i>El aprendizaje autónomo. Teoría y práctica</i>.</li>
+            <li>Beltrán, J. (2003). <i>Procesos, estrategias y técnicas de aprendizaje</i>.</li>
+            <li>Benoit Ríos, C. G., &amp; Álvarez Sepúlveda, H. A. (2026). La gestión del tiempo en la docencia: Discrepancias entre planificación y ejecución en el aula. <i>Religación Press eBooks</i>.</li>
+            <li>Biggs, J. (2003). <i>Teaching for quality learning at university</i>.</li>
+            <li>Briceño, D. (2021). La toma de apuntes. Una descripción del proceso en estudiantes de primer año. <i>Warisata - Revista de Educación</i>.</li>
+            <li>Cepeda Islas, M. L. (2025). Implicaciones del papel de la paráfrasis en la educación superior. <i>Boletín Científico de la Escuela Superior Atotonilco de Tula</i>.</li>
+            <li>Cepeda Islas, M. L., Hickman Rodríguez, H., &amp; Becerra Ramírez, J. J. (2020). Caracterización de la paráfrasis en estudiantes universitarios. <i>Revista Digital Internacional de Psicología y Ciencia Social</i>.</li>
+            <li>Cevallos Bone, S. R. (2023). Técnicas y estrategias para la comprensión lectora: Una propuesta didáctica. <i>Revista Científica Hallazgos21</i>.</li>
+            <li>Espino-Datsira, S. (2017). La toma de apuntes. Visión de los estudiantes universitarios mexicanos. <i>RIES, 8</i>(22). <a href="https://doi.org/10.22201/iisue.20072872e.2017.22.229" target="_blank" rel="noopener">https://doi.org/10.22201/iisue.20072872e.2017.22.229</a></li>
+            <li>Godoy Mendoza, J., Saucedo Silva, R., &amp; Ochoa Meza, A. (2023). La toma de apuntes en los espacios discursivos, retóricos y conceptuales: Las aulas. <i>LATAM Revista Latinoamericana de Ciencias Sociales y Humanidades</i>.</li>
+            <li>Meza Arguello, D. M., Sánchez Álvarez, A. B., &amp; Galarraga Berrones, G. S. (2025). Técnicas para el fortalecimiento de la comprensión lectora en la educación básica media. <i>Revista Científica Multidisciplinaria OGMA</i>.</li>
+            <li>Oblinger, D., &amp; Oblinger, J. (2005). <i>Educating the net generation</i>.</li>
+            <li>Patiño Cartuche, M. Y., Viscaino Lata, J. A., &amp; Sánchez Andrade, V. (2026). Estrategia didáctica basada en la lectura y escritura crítica para fortalecer la comprensión lectora en estudiantes de 8vo año de educación general básica. <i>Revista Científica Multidisciplinar G-nerando</i>.</li>
+            <li>Salameh Jiménez, S. (2021). Tratamiento teórico-experimental de la paráfrasis: Análisis de su uso con y sin el marcador discursivo o sea en español. <i>Pragmalinguistica</i>.</li>
+            <li>Valero Soto, I. del C. (2024). Fortaleciendo la competencia de lectura crítica y reflexiva, a través de fábulas clásicas de Esopo. <i>Revista Scientific, 9</i>(32). <a href="https://doi.org/10.29394/Scientific.issn.2542-2987.2024.9.32.5.104-124" target="_blank" rel="noopener">https://doi.org/10.29394/Scientific.issn.2542-2987.2024.9.32.5.104-124</a></li>
+            <li>Zimmerman, B. (2002). Becoming a self-regulated learner: An overview. <i>Theory Into Practice, 41</i>, 64–70.</li>
+          </ul>
+        </div>
+
+        <div class="ref-group">
+          <h3>Fuente externa utilizada en el ejemplo</h3>
+          <ul class="refs">
+            <li>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., &amp; Polosukhin, I. (2017). Attention is all you need. <i>Advances in Neural Information Processing Systems, 30</i>. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">https://arxiv.org/abs/1706.03762</a></li>
+          </ul>
+          <p class="ref-note">Este artículo se usa solo como ejemplo ilustrativo. No sustituye el texto académico que debo seleccionar y trabajar en la Fase 2.</p>
+        </div>
+
+        <div class="ref-group">
+          <h3>Recursos mencionados sin datos bibliográficos completos</h3>
+          <ul class="refs">
+            <li>«Potenciando mi aprendizaje en el primer año de la universidad» (Facultad de Economía y Negocios, Universidad de Chile), libro digital.</li>
+            <li>«Planificación del trabajo y gestión del tiempo efectiva conducente al logro de objetivos a través de la resolución de problemas prácticos sobre montajes reales».</li>
+            <li>«Estudio de toma de apuntes en un centro de profesores uruguayo».</li>
+          </ul>
+          <p class="ref-note">Se conservan porque aparecen en el material del curso, pero no se completaron datos que no estaban disponibles.</p>
+        </div>
+
+        <nav class="section-nav" aria-label="Navegación final">
+          <a href="#ia"><span class="dir">Anterior</span><span class="name">Uso crítico y responsable de la IA</span></a>
+          <a class="next" href="#inicio"><span class="dir">Volver</span><span class="name">Inicio de la guía</span></a>
+        </nav>
+      </section>
+
+      <footer>
+        <span>Guía interactiva de autorregulación académica · Actividad de Técnicas de Aprendizaje Autónomo</span>
+        <span>Guía de consulta y estudio. <a href="#inicio">Volver al inicio</a></span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<button class="backtop" id="backTop" type="button" aria-label="Volver arriba">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== Utilidades ===== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+/* ===== Datos de apoyo ===== */
+const concepts = [
+  {
+    title: 'Motivación',
+    text: 'Es lo que nos impulsa a empezar a estudiar y a seguir aunque el tema sea difícil. Con motivación cuesta menos terminar una lectura complicada. Ayuda tanto a la cognición como a la metacognición.'
+  },
+  {
+    title: 'Cognición',
+    text: 'Son los procesos que usamos para recibir, entender, organizar y recordar información. Cuando leemos, sacamos las ideas principales, tomamos apuntes o relacionamos algo nuevo con lo que ya sabíamos, estamos usando la cognición. Se pone en práctica con las estrategias cognitivas.'
+  },
+  {
+    title: 'Metacognición',
+    text: 'Es pensar en cómo estamos aprendiendo: si estoy entendiendo, qué me falta y qué puedo cambiar. Por ejemplo, si notamos que no entendemos una lectura, buscamos otra forma de estudiarla. Se pone en práctica con las estrategias metacognitivas y supervisa a la cognición.'
+  },
+  {
+    title: 'Estrategias cognitivas',
+    text: 'Son las herramientas para trabajar la información: la lectura comprensiva, los apuntes, los resúmenes, los mapas conceptuales y los ejercicios de práctica.'
+  },
+  {
+    title: 'Estrategias metacognitivas',
+    text: 'Sirven para revisar y controlar cómo aprendemos: ponernos objetivos, hacernos preguntas, explicar lo aprendido, reconocer dificultades y autoevaluarnos.'
+  },
+  {
+    title: 'Entornos digitales',
+    text: 'Nos dan libros digitales, videos, plataformas y herramientas de IA. Pero tener mucha información no es lo mismo que aprender: hay que elegir fuentes confiables y usar nuestro propio criterio.'
+  }
+];
+
+const quiz = [
+  {
+    q: '«Cambié “grande” por “extenso” y “programa” por “aplicación”, pero la oración quedó con la misma estructura». ¿Qué es?',
+    options: ['Una buena paráfrasis', 'Una copia disfrazada con sinónimos', 'Un resumen', 'Un análisis'],
+    correct: 1,
+    explain: 'Cambiar palabras no basta: hay que entender la idea y reescribirla con otra estructura.'
+  },
+  {
+    q: 'Pasamos un texto de 2 páginas a 5 líneas con sus ideas esenciales. ¿Qué técnica usamos?',
+    options: ['Resumen', 'Paráfrasis', 'Cita textual', 'Análisis'],
+    correct: 0,
+    explain: 'El resumen reduce el texto; la paráfrasis reescribe con una extensión parecida.'
+  },
+  {
+    q: '«El autor afirma X, pero su evidencia es poca; concluyo que…». ¿Qué técnica es?',
+    options: ['Toma de apuntes', 'Paráfrasis', 'Análisis', 'Resumen'],
+    correct: 2,
+    explain: 'Es análisis: evaluamos los argumentos y llegamos a una conclusión propia. El análisis es una profundización de la lectura crítica.'
+  }
+];
+
+/* ===== Práctica rápida ===== */
+function renderQuiz() {
+  const root = $('#quizRoot');
+  if (!root) return;
+  root.innerHTML = quiz.map((item, i) => (
+    '<div class="quiz-item">' +
+      '<p><strong>' + (i + 1) + '. ' + item.q + '</strong></p>' +
+      '<div class="quiz-options">' +
+        item.options.map((option, j) => (
+          '<button class="btn small" type="button" data-q="' + i + ':' + j + '">' + option + '</button>'
+        )).join('') +
+      '</div>' +
+      '<p class="quiz-feedback" id="qf' + i + '" aria-live="polite"></p>' +
+    '</div>'
+  )).join('');
+}
+
+/* ===== Aviso breve ===== */
+function showToast(message) {
+  const toast = $('#toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+/* ===== Interacción general ===== */
+document.addEventListener('click', event => {
+  const quizButton = event.target.closest && event.target.closest('[data-q]');
+  if (quizButton) {
+    const [questionIndex, optionIndex] = quizButton.dataset.q.split(':').map(Number);
+    const item = quiz[questionIndex];
+    const feedback = document.getElementById('qf' + questionIndex);
+    if (!item || !feedback) return;
+    if (optionIndex === item.correct) {
+      feedback.className = 'quiz-feedback ok';
+      feedback.textContent = '✓ Correcto. ' + item.explain;
+    } else {
+      feedback.className = 'quiz-feedback warn';
+      feedback.textContent = '✗ Todavía no. ' + item.explain;
+    }
+    return;
+  }
+
+  const conceptButton = event.target.closest && event.target.closest('[data-concept]');
+  if (conceptButton) {
+    const index = Number(conceptButton.dataset.concept);
+    const concept = concepts[index];
+    const panel = $('#conceptPanel');
+    if (!concept || !panel) return;
+    $$('[data-concept]').forEach(btn => {
+      const active = btn === conceptButton;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    panel.innerHTML = '<h4>' + concept.title + '</h4><p>' + concept.text + '</p>';
+  }
+});
+
+/* ===== Tema claro / oscuro ===== */
+const root = document.documentElement;
+const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+let storedTheme = null;
+try {
+  storedTheme = localStorage.getItem('gth');
+} catch (e) {
+  storedTheme = null;
+}
+if (storedTheme === 'dark' || storedTheme === 'light') {
+  root.dataset.theme = storedTheme;
+}
+
+function isDark() {
+  return root.dataset.theme ? root.dataset.theme === 'dark' : themeMedia.matches;
+}
+
+function syncThemeButtons() {
+  const dark = isDark();
+  const label = dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+  $$('.theme-toggle').forEach(btn => {
+    btn.dataset.mode = dark ? 'dark' : 'light';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  });
+  const text = $('#themeText');
+  if (text) text.textContent = dark ? 'Tema claro' : 'Tema oscuro';
+}
+
+function toggleTheme() {
+  const next = isDark() ? 'light' : 'dark';
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem('gth', next);
+  } catch (e) {
+    /* Sin almacenamiento, el cambio de tema sigue funcionando en esta sesión. */
+  }
+  syncThemeButtons();
+  showToast(next === 'dark' ? 'Tema oscuro activado.' : 'Tema claro activado.');
+}
+
+$$('.theme-toggle').forEach(btn => btn.addEventListener('click', toggleTheme));
+themeMedia.addEventListener('change', () => {
+  if (!root.dataset.theme) syncThemeButtons();
+});
+
+/* ===== Menú móvil ===== */
+const sidebar = $('#sidebar');
+const menuBtn = $('#menuBtn');
+const backdrop = $('#backdrop');
+const mobileMedia = window.matchMedia('(max-width: 900px)');
+
+function setMenu(open, focusBack = false) {
+  const isMobile = mobileMedia.matches;
+  const shouldOpen = isMobile && open;
+  sidebar.classList.toggle('open', shouldOpen);
+  document.body.classList.toggle('menu-open', shouldOpen);
+  menuBtn.setAttribute('aria-expanded', String(shouldOpen));
+  backdrop.hidden = !shouldOpen;
+  if (isMobile) {
+    if (shouldOpen) sidebar.removeAttribute('inert');
+    else sidebar.setAttribute('inert', '');
+  } else {
+    sidebar.removeAttribute('inert');
+  }
+  if (!shouldOpen && focusBack) menuBtn.focus();
+}
+
+menuBtn.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+backdrop.addEventListener('click', () => setMenu(false, true));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && sidebar.classList.contains('open')) setMenu(false, true);
+});
+$$('#toc a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (mobileMedia.matches) setMenu(false);
+  });
+});
+mobileMedia.addEventListener('change', () => setMenu(false));
+
+/* ===== Progreso de lectura e índice activo ===== */
+const scrollBar = $('#scrollBar');
+const backTop = $('#backTop');
+const tocLinks = $$('#toc a');
+const spySections = tocLinks
+  .map(link => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+
+function updateScrollUI() {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? Math.min(100, Math.max(0, (scrollTop / max) * 100)) : 0;
+  if (scrollBar) scrollBar.style.width = pct + '%';
+  if (backTop) backTop.classList.toggle('show', scrollTop > 700);
+
+  let active = spySections[0];
+  spySections.forEach(section => {
+    if (section.getBoundingClientRect().top <= 140) active = section;
+  });
+  if (!active) return;
+  tocLinks.forEach(link => {
+    const isActive = link.getAttribute('href') === '#' + active.id;
+    link.classList.toggle('active', isActive);
+    if (isActive) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+let scrollTicking = false;
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(() => {
+      updateScrollUI();
+      scrollTicking = false;
+    });
+    scrollTicking = true;
+  }
+}, { passive: true });
+window.addEventListener('resize', updateScrollUI);
+
+backTop.addEventListener('click', () => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+});
+
+/* ===== Impresión ===== */
+const printBtn = $('#printBtn');
+if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+window.addEventListener('beforeprint', () => {
+  $$('details').forEach(details => {
+    if (details.dataset.wasOpen === undefined) {
+      details.dataset.wasOpen = details.open ? '1' : '0';
+    }
+    details.open = true;
+  });
+});
+
+window.addEventListener('afterprint', () => {
+  $$('details').forEach(details => {
+    if (details.dataset.wasOpen === '0') details.open = false;
+    delete details.dataset.wasOpen;
+  });
+});
+
+/* ===== Inicio ===== */
+renderQuiz();
+setMenu(false);
+syncThemeButtons();
+updateScrollUI();
+
+window.addEventListener('load', updateScrollUI);
+</script>
+</body>
+</html>
